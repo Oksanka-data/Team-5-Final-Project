@@ -5,6 +5,11 @@ Olist Store is the largest department store in Brazilian marketplaces. Olist con
 
 Your manager is asking you to analyse the provided dataset using your data analytics skills, prepare a PowerBI dashboard with visualisations that answer key questions, as well as prepare and present a final report.
 
+## **Data** ##
+The dataset used in this project can be downloaded from the following link:
+https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce?resource=download&select=olist_customers_dataset.csv
+
+
 
 ## **Project proposal** ## 
 
