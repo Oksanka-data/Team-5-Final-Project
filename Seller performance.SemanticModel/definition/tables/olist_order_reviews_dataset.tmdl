@@ -1,0 +1,71 @@
+table olist_order_reviews_dataset
+	lineageTag: 8b230c2d-b4e5-40e8-a48d-42be6d48bfa4
+
+	column review_id
+		dataType: string
+		lineageTag: 6f19196e-30b7-47ba-abee-c26c7b6b687a
+		summarizeBy: none
+		sourceColumn: review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 5f7a1737-5455-4ce5-b551-acb6368f3f1a
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ea8bdc9-0e0f-4506-8895-653e8916ce46
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_creation_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c7600cfb-d458-4726-a89a-f45ba236501a
+		summarizeBy: none
+		sourceColumn: review_creation_date
+
+		variation Variation
+			isDefault
+			relationship: 1a74628e-b726-4cd7-bc71-a75336bef909
+			defaultHierarchy: LocalDateTable_02c3be33-cd98-4b74-99d2-8894bc355360.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_answer_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f4f51dbc-8181-480d-a2cc-4eb8bf076bad
+		summarizeBy: none
+		sourceColumn: review_answer_timestamp
+
+		variation Variation
+			isDefault
+			relationship: b7072130-5f94-4dbe-9ca1-ac1b4cd20c23
+			defaultHierarchy: LocalDateTable_7d1b807a-d6e2-4ccd-b688-69806c662a06.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition olist_order_reviews_dataset = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\natal\Desktop\final project\archive\olist_order_reviews_dataset.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"review_id", type text}, {"order_id", type text}, {"review_score", Int64.Type}, {"review_comment_title", type text}, {"review_comment_message", type text}, {"review_creation_date", type datetime}, {"review_answer_timestamp", type datetime}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"review_comment_title", "review_comment_message"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

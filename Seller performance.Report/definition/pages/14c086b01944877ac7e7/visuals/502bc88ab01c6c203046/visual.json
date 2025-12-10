@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "502bc88ab01c6c203046",
+  "position": {
+    "x": 668.22743063189841,
+    "y": 0,
+    "z": 1000,
+    "height": 720.46084165164245,
+    "width": 612.39171540389611,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "treemap",
+    "query": {
+      "queryState": {
+        "Details": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "seller_performance"
+                    }
+                  },
+                  "Property": "total_price"
+                }
+              },
+              "queryRef": "seller_performance.total_price",
+              "nativeQueryRef": "total_price"
+            }
+          ]
+        },
+        "Group": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "seller_performance"
+                    }
+                  },
+                  "Property": "seller_review_score.avg_score"
+                }
+              },
+              "queryRef": "seller_performance.seller_review_score.avg_score",
+              "nativeQueryRef": "seller_review_score.avg_score",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "seller_performance"
+                        }
+                      },
+                      "Property": "number_orders"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(seller_performance.number_orders)",
+              "nativeQueryRef": "number_orders"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sales performance by review score'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

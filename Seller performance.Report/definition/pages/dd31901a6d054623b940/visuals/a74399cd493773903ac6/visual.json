@@ -1,0 +1,104 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "a74399cd493773903ac6",
+  "position": {
+    "x": 821.61823807660846,
+    "y": 201.03424974214889,
+    "z": 5000,
+    "height": 252.02119714051997,
+    "width": 444.31482732866243,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "histogramF963F133BA02A0B35D286F09F80E9C78",
+    "query": {
+      "queryState": {
+        "col_2": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "seller_delivery"
+                    }
+                  },
+                  "Property": "actual_delivery_time"
+                }
+              },
+              "queryRef": "seller_delivery.actual_delivery_time",
+              "nativeQueryRef": "actual_delivery_time"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "seller_delivery"
+                      }
+                    },
+                    "Property": "shipping_time"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "hiddenProps": [
+        {
+          "properties": {
+            "dataVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.0.2.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "x1": [
+        {
+          "properties": {
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'days'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'delivery_time'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

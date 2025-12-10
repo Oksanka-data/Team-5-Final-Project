@@ -1,0 +1,168 @@
+table seller_delivery
+	lineageTag: 542fba7c-1fd1-475d-915e-02d9e67add8c
+
+	column order_id
+		dataType: string
+		lineageTag: 851db6fb-ddfa-453e-9a6d-865c528f127d
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: a0a6a682-ae4f-47f2-b6cc-eb6de3ee487c
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 92e86c85-a256-4274-a61c-3747b54858b5
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8c8100a1-f243-419d-8b11-9e927ce565d2
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 05e8cd2b-712b-4efc-b8a7-e04612da1332
+			defaultHierarchy: LocalDateTable_44cc7596-e9f5-4d49-86aa-5b3fda41776b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_approved_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2e0e2ea3-b261-4fda-8c90-130522759175
+		summarizeBy: none
+		sourceColumn: order_approved_at
+
+		variation Variation
+			isDefault
+			relationship: c565558f-4965-412a-b8b1-d971a516fbac
+			defaultHierarchy: LocalDateTable_555b93f8-ecf1-425a-86c7-49e1a1c6eb5c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_carrier_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d691c06a-ece9-48c2-89d0-a3de47ccc284
+		summarizeBy: none
+		sourceColumn: order_delivered_carrier_date
+
+		variation Variation
+			isDefault
+			relationship: 55c51ad6-9349-415f-a29f-5c2cce8e3c36
+			defaultHierarchy: LocalDateTable_1b6ae805-2f37-4ff5-8993-20e7eef9626f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_customer_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3ca1ac3d-3b2e-4978-bff4-c79df1c83ea6
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+		variation Variation
+			isDefault
+			relationship: fc553767-9035-4ed9-8af1-aaff515d7036
+			defaultHierarchy: LocalDateTable_84d0c126-fb94-463e-a211-477b550b229e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_estimated_delivery_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f73026a4-209e-497f-9df8-3c4a6789915e
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: 014e3578-484d-4d03-96ba-d4dba463c762
+			defaultHierarchy: LocalDateTable_24b659ca-3e02-4d1f-a9d2-54aeb2528350.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_delivery_time
+		dataType: int64
+		formatString: 0
+		lineageTag: f56bdf37-643c-4da2-97d3-b9d2d4f3fb07
+		summarizeBy: sum
+		sourceColumn: actual_delivery_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_delivery_time
+		dataType: int64
+		formatString: 0
+		lineageTag: ca57b61d-ef33-4441-bac4-aaecb44f0c08
+		summarizeBy: sum
+		sourceColumn: planned_delivery_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_vs_planned_delivery_difference_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 1faae1c5-bfcd-4e1b-8973-e93dd28ad8f7
+		summarizeBy: sum
+		sourceColumn: actual_vs_planned_delivery_difference_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'olist_order_items_dataset.seller_id'
+		dataType: string
+		lineageTag: d098c073-4cc6-4e05-b296-3408394f0205
+		summarizeBy: none
+		sourceColumn: olist_order_items_dataset.seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_time
+		dataType: int64
+		formatString: 0
+		lineageTag: 22391a3a-35a5-4110-b3be-7c4242e9d884
+		summarizeBy: sum
+		sourceColumn: shipping_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_name
+		dataType: string
+		lineageTag: 18a9cc9b-70cf-4df7-bbb5-4c1190fbf931
+		summarizeBy: none
+		sourceColumn: seller_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition seller_delivery = m
+		mode: import
+		source =
+				let
+				    Source = Table.NestedJoin(olist_orders_dataset, {"order_id"}, olist_order_items_dataset, {"order_id"}, "olist_order_items_dataset", JoinKind.LeftOuter),
+				    #"Expanded olist_order_items_dataset" = Table.ExpandTableColumn(Source, "olist_order_items_dataset", {"seller_id"}, {"olist_order_items_dataset.seller_id"}),
+				    #"Added Custom" = Table.AddColumn(#"Expanded olist_order_items_dataset", "shipping_time", each Duration.Days ([order_delivered_carrier_date] - [order_purchase_timestamp])),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Custom",{"order_id", "customer_id", "order_status", "order_purchase_timestamp", "order_approved_at", "order_delivered_carrier_date", "order_delivered_customer_date", "order_estimated_delivery_date", "shipping_time", "actual_delivery_time", "planned_delivery_time", "actual_vs_planned_delivery_difference_days", "olist_order_items_dataset.seller_id"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Reordered Columns",{{"shipping_time", Int64.Type}, {"actual_delivery_time", Int64.Type}, {"planned_delivery_time", Int64.Type}, {"actual_vs_planned_delivery_difference_days", Int64.Type}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type", {"olist_order_items_dataset.seller_id"}, seller_performance, {"seller_id"}, "seller_performance", JoinKind.LeftOuter),
+				    #"Expanded seller_performance" = Table.ExpandTableColumn(#"Merged Queries", "seller_performance", {"seller_name"}, {"seller_performance.seller_name"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Expanded seller_performance",{{"seller_performance.seller_name", "seller_name"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

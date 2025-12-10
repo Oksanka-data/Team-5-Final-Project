@@ -1,0 +1,142 @@
+table olist_orders_dataset
+	lineageTag: ec111d78-2559-409b-9c8f-92df4b85d2a6
+
+	column order_id
+		dataType: string
+		lineageTag: b4871ed1-44f4-469d-a6ca-21bea454ae14
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 3b165dc7-4e11-4538-838a-2f94fe8212c1
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 0ab7d65d-104e-46ba-8172-e86841670b4b
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 79f93a83-914a-447d-8c99-d720941d27de
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		variation Variation
+			isDefault
+			relationship: dde667a8-02b4-4140-8f52-08809af221fa
+			defaultHierarchy: LocalDateTable_b39bb300-e6b5-44a8-9296-cff6d7509321.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_approved_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1beb51df-f612-46e7-be46-5b1e5112c8b4
+		summarizeBy: none
+		sourceColumn: order_approved_at
+
+		variation Variation
+			isDefault
+			relationship: d4528feb-6619-4d18-8377-f1588402a0ee
+			defaultHierarchy: LocalDateTable_eb3df911-3214-4790-9212-92599e57e6fb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_carrier_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a89647a2-e102-41bc-9590-cdbff8811733
+		summarizeBy: none
+		sourceColumn: order_delivered_carrier_date
+
+		variation Variation
+			isDefault
+			relationship: 01f68053-f856-456f-9d8b-515c3c9480bf
+			defaultHierarchy: LocalDateTable_ef1f6ab0-b14a-4abe-b6dc-a41d48cf16f1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_customer_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8adee89e-429a-4ff2-b02d-738535abda8d
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+		variation Variation
+			isDefault
+			relationship: 1e6ef836-7cd2-4fbd-9cf6-ec63c51be9fc
+			defaultHierarchy: LocalDateTable_9e60ae67-874a-445e-badb-0b2d84767a84.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_estimated_delivery_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4e438197-78c4-495b-9384-482f076e2846
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: 34c2bdd8-3ef9-40e3-a837-586c4067c0a1
+			defaultHierarchy: LocalDateTable_98214a6d-73d5-4246-9e7c-843518913b88.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_delivery_time
+		dataType: string
+		lineageTag: 62988f68-3493-4619-93d8-945816def1ff
+		summarizeBy: none
+		sourceColumn: actual_delivery_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_delivery_time
+		dataType: string
+		lineageTag: 4ded2722-4142-4d83-89e0-caf5cbfe75da
+		summarizeBy: none
+		sourceColumn: planned_delivery_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_vs_planned_delivery_difference_days
+		dataType: string
+		lineageTag: 83dc77b3-cc09-4081-8a90-19afd8d43ffb
+		summarizeBy: none
+		sourceColumn: actual_vs_planned_delivery_difference_days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition olist_orders_dataset = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\natal\Desktop\final project\archive\olist_orders_dataset.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"customer_id", type text}, {"order_status", type text}, {"order_purchase_timestamp", type datetime}, {"order_approved_at", type datetime}, {"order_delivered_carrier_date", type datetime}, {"order_delivered_customer_date", type datetime}, {"order_estimated_delivery_date", type datetime}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Custom", each Duration.Days ([order_delivered_customer_date] - [order_purchase_timestamp])),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"Custom", "days_order_to_delivery"}}),
+				    #"Added Custom1" = Table.AddColumn(#"Renamed Columns", "planned_delivery_days", each Duration.Days ([order_estimated_delivery_date] -[order_purchase_timestamp])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Added Custom1",{{"planned_delivery_days", "days_order_to_planned_delivery"}}),
+				    #"Added Custom2" = Table.AddColumn(#"Renamed Columns1", "actual_vs_planned_delivery_difference_days", each [days_order_to_delivery] - [days_order_to_planned_delivery]),
+				    #"Sorted Rows" = Table.Sort(#"Added Custom2",{{"actual_vs_planned_delivery_difference_days", Order.Descending}}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Sorted Rows",{{"days_order_to_delivery", "actual_delivery_time"}, {"days_order_to_planned_delivery", "planned_delivery_time"}})
+				in
+				    #"Renamed Columns2"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

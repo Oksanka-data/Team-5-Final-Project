@@ -1,0 +1,133 @@
+table olist_order_items_dataset
+	lineageTag: 8c5b4718-e541-4a85-9099-7b43769b09db
+
+	column order_id
+		dataType: string
+		lineageTag: 17b412b7-5141-427a-95f6-f885bac6a97e
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f008668-5bd2-4f00-a735-261f6d8907ec
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 033171e3-4a76-4be7-8a50-041646db1c6b
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: 726e444c-57db-4993-85b0-35a85ca7620d
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_limit_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 10723ad6-436d-45b6-9464-23813fb09335
+		summarizeBy: none
+		sourceColumn: shipping_limit_date
+
+		variation Variation
+			isDefault
+			relationship: aae7ed14-4702-4af5-99e3-de398fe36b21
+			defaultHierarchy: LocalDateTable_c250e5e6-29eb-40b6-98bd-cbc3a3a5531b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: double
+		lineageTag: f2e772c7-15cd-4f16-9b7c-801ff0793def
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: 65c1fc04-be04-4da2-a8e1-fc174d96da87
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column seller_name
+		dataType: string
+		lineageTag: ca56b325-c17c-426a-b8d1-68a39c08f8e0
+		summarizeBy: none
+		sourceColumn: seller_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 679582c5-0326-4ff2-9e96-f6baf86be164
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'order_id Hierarchy'
+		lineageTag: 1f9e4ca1-a0f7-4b13-8817-41c6fc1be43d
+
+		level order_id
+			lineageTag: 8d505e52-e8e8-413d-a33f-ab7c8be0a2b8
+			column: order_id
+
+		level order_item_id
+			lineageTag: 423f495d-15e1-4e40-9c74-c41c075ae312
+			column: order_item_id
+
+	hierarchy 'seller_name Hierarchy'
+		lineageTag: 495ddf2d-89e1-469d-9106-1cfc13008d2c
+
+		level seller_name
+			lineageTag: bf6b572c-86f9-4168-8297-75bc12c5aacc
+			column: seller_name
+
+		level order_id
+			lineageTag: 3184e101-cd27-4194-9d54-f42c268c8882
+			column: order_id
+
+		level order_item_id
+			lineageTag: bc9e0b46-f48b-4bb1-9ca3-946f353347b5
+			column: order_item_id
+
+	partition olist_order_items_dataset = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\natal\Desktop\final project\archive\olist_order_items_dataset.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"order_item_id", Int64.Type}, {"product_id", type text}, {"seller_id", type text}, {"shipping_limit_date", type datetime}, {"price", type number}, {"freight_value", type number}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type", {"seller_id"}, olist_sellers_dataset, {"seller_id"}, "olist_sellers_dataset", JoinKind.LeftOuter),
+				    #"Expanded olist_sellers_dataset" = Table.ExpandTableColumn(#"Merged Queries", "olist_sellers_dataset", {"seller_name"}, {"olist_sellers_dataset.seller_name"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Expanded olist_sellers_dataset",{{"olist_sellers_dataset.seller_name", "seller_name"}}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Renamed Columns", {"order_id"}, olist_order_reviews_dataset, {"order_id"}, "olist_order_reviews_dataset", JoinKind.LeftOuter),
+				    #"Expanded olist_order_reviews_dataset" = Table.ExpandTableColumn(#"Merged Queries1", "olist_order_reviews_dataset", {"review_score"}, {"olist_order_reviews_dataset.review_score"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Expanded olist_order_reviews_dataset",{{"olist_order_reviews_dataset.review_score", "review_score"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

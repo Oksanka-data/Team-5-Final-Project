@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "9c7f291a579876b92a06",
+  "position": {
+    "x": 0,
+    "y": 627.86783796279838,
+    "z": 7000,
+    "height": 91.776505317067972,
+    "width": 1280.5007646619483,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Customer reviews provide further insight into seller quality. None of the best performing sellers enjoyed the highest scores, despite combining reliable delivery with wider product range, while low-rated sellers show patterns of delayed shipments or inconsistent delivery times. Interestingly, smaller sellers with medium sales achieve excellent reviews despite lower sales volumes, suggesting untapped potential if given greater visibility.",
+                    "textStyle": {
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

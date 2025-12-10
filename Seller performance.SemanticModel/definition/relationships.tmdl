@@ -1,0 +1,173 @@
+relationship 29915a40-a07a-63e4-2def-ae927e73d350
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: olist_customers_dataset.customer_zip_code_prefix
+	toColumn: olist_geolocation_dataset.geolocation_zip_code_prefix
+
+relationship aae7ed14-4702-4af5-99e3-de398fe36b21
+	joinOnDateBehavior: datePartOnly
+	fromColumn: olist_order_items_dataset.shipping_limit_date
+	toColumn: LocalDateTable_c250e5e6-29eb-40b6-98bd-cbc3a3a5531b.Date
+
+relationship 115242a6-9522-528b-f569-287ad7ebb33d
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: olist_order_items_dataset.order_id
+	toColumn: olist_order_payments_dataset.order_id
+
+relationship 1a74628e-b726-4cd7-bc71-a75336bef909
+	joinOnDateBehavior: datePartOnly
+	fromColumn: olist_order_reviews_dataset.review_creation_date
+	toColumn: LocalDateTable_02c3be33-cd98-4b74-99d2-8894bc355360.Date
+
+relationship b7072130-5f94-4dbe-9ca1-ac1b4cd20c23
+	joinOnDateBehavior: datePartOnly
+	fromColumn: olist_order_reviews_dataset.review_answer_timestamp
+	toColumn: LocalDateTable_7d1b807a-d6e2-4ccd-b688-69806c662a06.Date
+
+relationship c631e1f6-6ee3-cfc2-fd0f-a2def8033080
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: olist_order_reviews_dataset.order_id
+	toColumn: olist_order_items_dataset.order_id
+
+relationship b60ae015-b515-c245-76b7-33cd694b293c
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: olist_order_reviews_dataset.order_id
+	toColumn: olist_order_payments_dataset.order_id
+
+relationship dde667a8-02b4-4140-8f52-08809af221fa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: olist_orders_dataset.order_purchase_timestamp
+	toColumn: LocalDateTable_b39bb300-e6b5-44a8-9296-cff6d7509321.Date
+
+relationship d4528feb-6619-4d18-8377-f1588402a0ee
+	joinOnDateBehavior: datePartOnly
+	fromColumn: olist_orders_dataset.order_approved_at
+	toColumn: LocalDateTable_eb3df911-3214-4790-9212-92599e57e6fb.Date
+
+relationship 01f68053-f856-456f-9d8b-515c3c9480bf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: olist_orders_dataset.order_delivered_carrier_date
+	toColumn: LocalDateTable_ef1f6ab0-b14a-4abe-b6dc-a41d48cf16f1.Date
+
+relationship 1e6ef836-7cd2-4fbd-9cf6-ec63c51be9fc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: olist_orders_dataset.order_delivered_customer_date
+	toColumn: LocalDateTable_9e60ae67-874a-445e-badb-0b2d84767a84.Date
+
+relationship 34c2bdd8-3ef9-40e3-a837-586c4067c0a1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: olist_orders_dataset.order_estimated_delivery_date
+	toColumn: LocalDateTable_98214a6d-73d5-4246-9e7c-843518913b88.Date
+
+relationship AutoDetected_bb558802-a4c5-4943-83b4-0d9ddf3a5432
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: olist_orders_dataset.customer_id
+	toColumn: olist_customers_dataset.customer_id
+
+relationship AutoDetected_f1680675-8e84-46b7-9bec-b0b67c3b1e2a
+	fromColumn: olist_order_items_dataset.order_id
+	toColumn: olist_orders_dataset.order_id
+
+relationship AutoDetected_54552029-9154-475e-9698-ada0f45ad566
+	isActive: false
+	fromColumn: olist_order_payments_dataset.order_id
+	toColumn: olist_orders_dataset.order_id
+
+relationship AutoDetected_26cc5809-820c-46ea-9d51-5a8b691a4b79
+	isActive: false
+	fromColumn: olist_order_reviews_dataset.order_id
+	toColumn: olist_orders_dataset.order_id
+
+relationship AutoDetected_9eb568fb-26e1-4fe2-b584-9e4dbdd26ffd
+	fromColumn: olist_order_items_dataset.product_id
+	toColumn: olist_products_dataset.product_id
+
+relationship AutoDetected_0475b2bb-0cd1-45fb-a5c2-9593d2d6ad1e
+	fromColumn: olist_order_items_dataset.seller_id
+	toColumn: olist_sellers_dataset.seller_id
+
+relationship f6fb47f4-3a12-0bb1-3764-782f36bcbd9b
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: olist_sellers_dataset.seller_zip_code_prefix
+	toColumn: olist_customers_dataset.customer_zip_code_prefix
+
+relationship c59c236b-9ec2-8a7a-a070-fd04b657e60e
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: olist_geolocation_dataset.geolocation_zip_code_prefix
+	toColumn: olist_sellers_dataset.seller_zip_code_prefix
+
+relationship AutoDetected_1a51782c-a323-4c48-92c9-6d3b49607186
+	fromColumn: olist_products_dataset.product_category_name_english
+	toColumn: product_category_name_translation.product_category_name_english
+
+relationship AutoDetected_e630fbae-4f39-4b15-b0d0-c6948ba3f530
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: seller_performance.seller_id
+	toColumn: olist_sellers_dataset.seller_id
+
+relationship 05e8cd2b-712b-4efc-b8a7-e04612da1332
+	joinOnDateBehavior: datePartOnly
+	fromColumn: seller_delivery.order_purchase_timestamp
+	toColumn: LocalDateTable_44cc7596-e9f5-4d49-86aa-5b3fda41776b.Date
+
+relationship c565558f-4965-412a-b8b1-d971a516fbac
+	joinOnDateBehavior: datePartOnly
+	fromColumn: seller_delivery.order_approved_at
+	toColumn: LocalDateTable_555b93f8-ecf1-425a-86c7-49e1a1c6eb5c.Date
+
+relationship 55c51ad6-9349-415f-a29f-5c2cce8e3c36
+	joinOnDateBehavior: datePartOnly
+	fromColumn: seller_delivery.order_delivered_carrier_date
+	toColumn: LocalDateTable_1b6ae805-2f37-4ff5-8993-20e7eef9626f.Date
+
+relationship fc553767-9035-4ed9-8af1-aaff515d7036
+	joinOnDateBehavior: datePartOnly
+	fromColumn: seller_delivery.order_delivered_customer_date
+	toColumn: LocalDateTable_84d0c126-fb94-463e-a211-477b550b229e.Date
+
+relationship 014e3578-484d-4d03-96ba-d4dba463c762
+	joinOnDateBehavior: datePartOnly
+	fromColumn: seller_delivery.order_estimated_delivery_date
+	toColumn: LocalDateTable_24b659ca-3e02-4d1f-a9d2-54aeb2528350.Date
+
+relationship AutoDetected_187722f0-0af3-4be4-b25f-2470ba16c0a7
+	fromColumn: seller_delivery.customer_id
+	toColumn: olist_customers_dataset.customer_id
+
+relationship AutoDetected_f7c128c6-275e-44c5-8964-e057ac33040c
+	isActive: false
+	fromColumn: seller_delivery.order_id
+	toColumn: olist_orders_dataset.order_id
+
+relationship AutoDetected_7045bb15-c304-4744-9f81-9d783add772a
+	isActive: false
+	fromColumn: seller_delivery.'olist_order_items_dataset.seller_id'
+	toColumn: olist_sellers_dataset.seller_id
+
+relationship AutoDetected_9d674537-0104-4586-84a8-b34e272d44d8
+	isActive: false
+	fromColumn: olist_order_items_dataset.seller_name
+	toColumn: seller_performance.seller_name
+
+relationship AutoDetected_caa16cad-8ae3-446a-8e9a-ef308759b76b
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: seller_review_score.seller_id
+	toColumn: olist_sellers_dataset.seller_id
+
+relationship 98bbf23a-569a-cd09-c110-eac56d1ad405
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: seller_review_score.seller_id
+	toColumn: seller_performance.seller_id
+

@@ -1,0 +1,43 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["olist_customers_dataset","olist_geolocation_dataset","olist_order_items_dataset","olist_order_payments_dataset","olist_order_reviews_dataset","olist_orders_dataset","olist_products_dataset","olist_sellers_dataset","product_category_name_translation","seller_performance","seller_delivery","seller_review_score"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table olist_customers_dataset
+ref table olist_geolocation_dataset
+ref table olist_order_items_dataset
+ref table DateTableTemplate_95118273-20be-43bd-929b-d4c193534277
+ref table LocalDateTable_c250e5e6-29eb-40b6-98bd-cbc3a3a5531b
+ref table olist_order_payments_dataset
+ref table olist_order_reviews_dataset
+ref table LocalDateTable_02c3be33-cd98-4b74-99d2-8894bc355360
+ref table LocalDateTable_7d1b807a-d6e2-4ccd-b688-69806c662a06
+ref table olist_orders_dataset
+ref table LocalDateTable_b39bb300-e6b5-44a8-9296-cff6d7509321
+ref table LocalDateTable_eb3df911-3214-4790-9212-92599e57e6fb
+ref table LocalDateTable_ef1f6ab0-b14a-4abe-b6dc-a41d48cf16f1
+ref table LocalDateTable_9e60ae67-874a-445e-badb-0b2d84767a84
+ref table LocalDateTable_98214a6d-73d5-4246-9e7c-843518913b88
+ref table olist_products_dataset
+ref table olist_sellers_dataset
+ref table product_category_name_translation
+ref table seller_performance
+ref table seller_delivery
+ref table LocalDateTable_44cc7596-e9f5-4d49-86aa-5b3fda41776b
+ref table LocalDateTable_555b93f8-ecf1-425a-86c7-49e1a1c6eb5c
+ref table LocalDateTable_1b6ae805-2f37-4ff5-8993-20e7eef9626f
+ref table LocalDateTable_84d0c126-fb94-463e-a211-477b550b229e
+ref table LocalDateTable_24b659ca-3e02-4d1f-a9d2-54aeb2528350
+ref table seller_review_score
+
+ref cultureInfo en-GB
+

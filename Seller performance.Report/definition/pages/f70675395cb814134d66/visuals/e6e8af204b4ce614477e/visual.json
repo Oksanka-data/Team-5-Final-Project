@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "e6e8af204b4ce614477e",
+  "position": {
+    "x": 10.19738947967422,
+    "y": 151.50407226944554,
+    "z": 1000,
+    "height": 99.0603549454067,
+    "width": 1270.3033751822741,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "The marketplace shows strong regional diversity among sellers, but performance is uneven. Sellers located closer to major customer hubs tend to achieve higher sales although only slightly faster delivery times, suggesting that geography plays a key role in competitiveness. Regions with fewer sellers often show longer delivery times although not necessarily lower customer satisfaction, highlighting potential gaps in coverage and suggesting potential for growth.",
+                    "textStyle": {
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

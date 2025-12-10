@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "430639534dcbb2163407",
+  "position": {
+    "x": 10.806912624774636,
+    "y": 360.23042082582123,
+    "z": 4000,
+    "height": 104.46682203948815,
+    "width": 1269.8122334110199,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Sales are concentrated among a handful of top-performing sellers, who not only generate the highest revenue but also maintain strong order volumes, despite not gaining the highest review scores. However, a long tail of smaller sellers contributes modestly, with many struggling to gain traction. This imbalance raises questions about marketplace resilience and whether growth opportunities for smaller sellers are being fully realized.",
+                    "textStyle": {
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

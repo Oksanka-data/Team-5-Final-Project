@@ -1,0 +1,125 @@
+table olist_sellers_dataset
+	lineageTag: b53daffc-2803-4fa0-a699-803385449060
+
+	column seller_id
+		dataType: string
+		lineageTag: e2dc4af5-5e48-446d-8e56-2c9f04acc1d7
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_zip_code_prefix
+		dataType: int64
+		formatString: 0
+		lineageTag: 0fe142f3-25f6-4227-9414-5a0bac390108
+		summarizeBy: none
+		sourceColumn: seller_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_city
+		dataType: string
+		lineageTag: cb466734-1b6c-4960-b140-ad4a749d7c67
+		summarizeBy: none
+		sourceColumn: seller_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_state
+		dataType: string
+		lineageTag: 763329eb-1d1c-45f9-ad45-422831a3b3da
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_name
+		dataType: string
+		lineageTag: f96e42fb-8a10-478a-a253-c3ea618dd1e0
+		summarizeBy: none
+		sourceColumn: seller_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition olist_sellers_dataset = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\natal\Desktop\final project\archive\olist_sellers_dataset.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"seller_id", type text}, {"seller_zip_code_prefix", Int64.Type}, {"seller_city", type text}, {"seller_state", type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type","04482255","rio de janeiro",Replacer.ReplaceText,{"seller_city"}),
+				    #"Added Index" = Table.AddIndexColumn(#"Replaced Value", "Index", 1, 1, Int64.Type),
+				    #"Inserted Prefix" = Table.AddColumn(#"Added Index", "Prefix", each "Seller_" & Text.From([Index], "en-GB"), type text),
+				    #"Removed Columns" = Table.RemoveColumns(#"Inserted Prefix",{"Index"}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Removed Columns",{"Prefix", "seller_id", "seller_zip_code_prefix", "seller_city", "seller_state"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"Prefix", "seller_name"}}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Renamed Columns","angra dos reis rj","angra dos reis",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","cascavael","cascavel",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","brasilia","brasilia",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","brasilia","brasilia",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4","brasilia","brasilia",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value5","brasilia","brasilia",Replacer.ReplaceText,{"seller_city"}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Replaced Value6",{{"seller_city", Text.Trim, type text}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text",{{"seller_city", Text.Clean, type text}}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Cleaned Text","sao paulo","sao paulo",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Replaced Value7","brasilia df","brasilia",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value9" = Table.ReplaceValue(#"Replaced Value8","floranopolis","florianopolis",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value10" = Table.ReplaceValue(#"Replaced Value9","imbituva","imbituba",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value11" = Table.ReplaceValue(#"Replaced Value10","mogi das cruses","mogi das cruzes",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value12" = Table.ReplaceValue(#"Replaced Value11","santa barbara d´oeste","santa barbara d oeste",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value13" = Table.ReplaceValue(#"Replaced Value12","santo andre/sao paulo","santo andre",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value14" = Table.ReplaceValue(#"Replaced Value13","sao paulo","sao paulo",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value15" = Table.ReplaceValue(#"Replaced Value14","sao paulo - sp","sao paulo",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value16" = Table.ReplaceValue(#"Replaced Value15","sao paulo / sao paulo","sao paulo",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value17" = Table.ReplaceValue(#"Replaced Value16","sao pauo","sao paulo",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value18" = Table.ReplaceValue(#"Replaced Value17","são paulo","sao paulo",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value19" = Table.ReplaceValue(#"Replaced Value18","aparecida de goiania","aparecida",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value20" = Table.ReplaceValue(#"Replaced Value19","araquari","araguari",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value21" = Table.ReplaceValue(#"Replaced Value20","auriflama/sp","aurifama",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value22" = Table.ReplaceValue(#"Replaced Value21","balenario camboriu","balneario camboriu",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value23" = Table.ReplaceValue(#"Replaced Value22","barbacena/ minas gerais","barbacena",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value24" = Table.ReplaceValue(#"Replaced Value23","aurifama","auriflama",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value25" = Table.ReplaceValue(#"Replaced Value24","carapicuiba / sao paulo","carapicuiba",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value26" = Table.ReplaceValue(#"Replaced Value25","cariacica / es","cariacica",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value27" = Table.ReplaceValue(#"Replaced Value26","congonhal","congonhas",Replacer.ReplaceText,{"seller_city"}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Replaced Value27",{{"seller_city", Text.Trim, type text}}),
+				    #"Cleaned Text1" = Table.TransformColumns(#"Trimmed Text1",{{"seller_city", Text.Clean, type text}}),
+				    #"Replaced Value28" = Table.ReplaceValue(#"Cleaned Text1","ferraz de  vasconcelos","ferraz de vasconcelos",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value29" = Table.ReplaceValue(#"Replaced Value28","ferraz de vasconcelos","ferraz de vasconcelos",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value30" = Table.ReplaceValue(#"Replaced Value29","guara","guaira",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value31" = Table.ReplaceValue(#"Replaced Value30","jacarei / sao paulo","jacarei",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value32" = Table.ReplaceValue(#"Replaced Value31","lages - sc","lages",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value33" = Table.ReplaceValue(#"Replaced Value32","maua/sao paulo","maua",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value34" = Table.ReplaceValue(#"Replaced Value33","novo hamburgo, rio grande do sul, brasil","novo hamburgo",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value35" = Table.ReplaceValue(#"Replaced Value34","pinhais/pr","pinhais",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value36" = Table.ReplaceValue(#"Replaced Value35","ribeirao preto / sao paulo","riberirao preto",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value37" = Table.ReplaceValue(#"Replaced Value36","riberirao preto","ribeirao preto",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value38" = Table.ReplaceValue(#"Replaced Value37","ribeirao pretp","ribeirao preto",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value39" = Table.ReplaceValue(#"Replaced Value38","riberao preto","ribeirao preto",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value40" = Table.ReplaceValue(#"Replaced Value39","rio de janeiro / rio de janeiro","rio de janeiro",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value41" = Table.ReplaceValue(#"Replaced Value40","rio de janeiro \rio de janeiro","rio de janeiro",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value42" = Table.ReplaceValue(#"Replaced Value41","rio de janeiro, rio de janeiro, brasil","rio de janeiro",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value43" = Table.ReplaceValue(#"Replaced Value42","sando andre","santo andre",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value44" = Table.ReplaceValue(#"Replaced Value43","santa barbara d'oeste","santa barbara d oeste",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value45" = Table.ReplaceValue(#"Replaced Value44","sao bernardo do capo","sao bernardo do campo",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value46" = Table.ReplaceValue(#"Replaced Value45","sao jose dos pinhas","sao jose dos pinhais",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value47" = Table.ReplaceValue(#"Replaced Value46","sao miguel d'oeste","sao miguel d oeste",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value48" = Table.ReplaceValue(#"Replaced Value47","sao miguel do oeste","sao miguel d oeste",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value49" = Table.ReplaceValue(#"Replaced Value48","sao paluo","sao paulo",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value50" = Table.ReplaceValue(#"Replaced Value49","sao paulo sp","sao paulo",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value51" = Table.ReplaceValue(#"Replaced Value50","sao paulop","sao paulo",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value52" = Table.ReplaceValue(#"Replaced Value51","sbc/sp","sbc",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value53" = Table.ReplaceValue(#"Replaced Value52","sp","sao paulo",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value54" = Table.ReplaceValue(#"Replaced Value53","sao paulo / sao paulo","sao paulo",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value55" = Table.ReplaceValue(#"Replaced Value54","sbc","sao paulo",Replacer.ReplaceText,{"seller_city"}),
+				    #"Replaced Value56" = Table.ReplaceValue(#"Replaced Value55","sao sebastiao da grama/sao paulo","sao sebastiao",Replacer.ReplaceText,{"seller_city"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Replaced Value56", each true)
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

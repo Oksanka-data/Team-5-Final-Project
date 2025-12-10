@@ -1,0 +1,126 @@
+table seller_performance
+	lineageTag: df090659-be3b-40bd-92e1-c5333431b830
+
+	measure 'Average Sales' = AVERAGE(seller_performance[total_price])
+		formatString: 0.00
+		lineageTag: 5e2d1f3c-0783-45a9-b704-e5322f25d76d
+
+	column seller_id
+		dataType: string
+		lineageTag: 98e8c7f6-aa6f-4591-9dcb-1290c55a0181
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column number_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 202305af-dd2b-4a32-b534-dfacd4a5764d
+		summarizeBy: sum
+		sourceColumn: number_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity_items
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a09f30f-7480-45a7-a6e6-efa681e36a96
+		summarizeBy: sum
+		sourceColumn: quantity_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column number_items
+		dataType: int64
+		formatString: 0
+		lineageTag: 5312f781-b468-4c10-b8ef-44dd964d47ea
+		summarizeBy: sum
+		sourceColumn: number_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_price
+		dataType: double
+		lineageTag: 33f8b788-bca8-45fd-ba95-ad87810a5ed1
+		summarizeBy: sum
+		sourceColumn: total_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_freight_value
+		dataType: double
+		lineageTag: acd0913e-b1bb-4908-91ee-88839e3293db
+		summarizeBy: sum
+		sourceColumn: total_freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column seller_name
+		dataType: string
+		lineageTag: 07ec640a-2e1e-44b5-971c-289055f90815
+		summarizeBy: none
+		sourceColumn: seller_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column zip_code_prefix
+		dataType: int64
+		formatString: 0
+		lineageTag: ae78cbdf-3ebf-4dad-968a-35fdbb1c6f20
+		summarizeBy: sum
+		sourceColumn: zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_city
+		dataType: string
+		lineageTag: 45bb0616-8986-4c95-9ba7-1dfa2976fe7b
+		summarizeBy: none
+		sourceColumn: seller_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_state
+		dataType: string
+		lineageTag: 62b3d197-8aef-4b47-8136-ff93d0c47631
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'seller_review_score.avg_score'
+		dataType: int64
+		formatString: 0
+		lineageTag: 75b197ef-6419-405c-bec5-62f3193cef31
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: seller_review_score.avg_score
+
+		annotation SummarizationSetBy = Automatic
+
+	partition seller_performance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\natal\Desktop\final project\archive\seller_performance.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"seller_id", type text}, {"number_orders", Int64.Type}, {"quantity_items", Int64.Type}, {"number_items", Int64.Type}, {"total_price", type number}, {"total_freight_value", type number}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type", {"seller_id"}, olist_sellers_dataset, {"seller_id"}, "olist_sellers_dataset", JoinKind.LeftOuter),
+				    #"Expanded olist_sellers_dataset" = Table.ExpandTableColumn(#"Merged Queries", "olist_sellers_dataset", {"seller_name", "seller_zip_code_prefix", "seller_city", "seller_state"}, {"olist_sellers_dataset.seller_name", "olist_sellers_dataset.seller_zip_code_prefix", "olist_sellers_dataset.seller_city", "olist_sellers_dataset.seller_state"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Expanded olist_sellers_dataset",{{"olist_sellers_dataset.seller_name", "seller_name"}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Renamed Columns",{"seller_id", "seller_name", "number_orders", "quantity_items", "number_items", "total_price", "total_freight_value", "olist_sellers_dataset.seller_zip_code_prefix", "olist_sellers_dataset.seller_city", "olist_sellers_dataset.seller_state"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Reordered Columns",{{"olist_sellers_dataset.seller_zip_code_prefix", "zip_code_prefix"}, {"olist_sellers_dataset.seller_city", "seller_city"}, {"olist_sellers_dataset.seller_state", "seller_state"}}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Renamed Columns1", {"seller_id"}, seller_review_score, {"seller_id"}, "seller_review_score", JoinKind.LeftOuter),
+				    #"Expanded seller_review_score" = Table.ExpandTableColumn(#"Merged Queries1", "seller_review_score", {"avg_score"}, {"seller_review_score.avg_score"})
+				in
+				    #"Expanded seller_review_score"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
