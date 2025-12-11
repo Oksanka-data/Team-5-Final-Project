@@ -48,3 +48,7 @@ Analyse delivery and logistics efficiency by studying the delivery time distribu
 Comprehensive product analysis by evaluating best-selling categories, top-revenue product categories, revenue and volume trends over time 
 
 Freight value analysis to generate actionable insights for business strategy and operational efficiency. 
+
+## **Final Report** ##
+The final project report 'Team 5 Project Report.docx' is included in this repository.
+Additionally, the Data folder contains screenshots providing an overview of each section, helping to visualize the key insights from the analysis.
